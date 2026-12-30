@@ -12,7 +12,6 @@ second click. Press 'r' to reset your two points if you misclick, or
 """
 import sys
 from pathlib import Path
-from time import sleep, time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -35,7 +34,6 @@ def on_mouse(event, x, y, flags, param):
 
 
 def main():
-    sleep(1)  # give the user a moment to switch to the game window
     backend = get_capture_backend()
     screenshot = backend.capture()
 

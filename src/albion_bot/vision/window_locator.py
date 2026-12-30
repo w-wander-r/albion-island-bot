@@ -41,7 +41,7 @@ class WindowOrigin:
 
 
 class WindowLocator:
-    def __init__(self, threshold: float = 0.90):
+    def __init__(self, threshold: float = 0.85):
         template = cv2.imread(str(_ASSETS_DIR / "window_anchor.png"))
         if template is None:
             raise FileNotFoundError(f"Missing template: {_ASSETS_DIR / 'window_anchor.png'}")

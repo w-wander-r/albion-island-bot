@@ -46,6 +46,6 @@ class WaterButtonDetector:
 
     def click_target(self, origin) -> tuple[int, int]:
         """Center of the button, in absolute screenshot coordinates."""
-        cx = origin.x + (OFFSET_X1 + OFFSET_X2) // 2
-        cy = origin.y + (OFFSET_Y1 + OFFSET_Y2) // 2
+        cx = int(origin.x + (OFFSET_X1 + OFFSET_X2) // 2)
+        cy = int(origin.y + (OFFSET_Y1 + OFFSET_Y2) // 2)
         return cx, cy

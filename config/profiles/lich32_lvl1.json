@@ -1,0 +1,61 @@
+{
+  "waypoints": [
+    {
+      "rel_x": 594,
+      "rel_y": -15,
+      "wait_seconds": 2.0
+    },
+    {
+      "rel_x": 661,
+      "rel_y": -23,
+      "wait_seconds": 2.0
+    },
+    {
+      "rel_x": 448,
+      "rel_y": 11,
+      "wait_seconds": 2.0
+    }
+  ],
+  "points": {
+    "plot_1": {
+      "rel_x": 451,
+      "rel_y": 84
+    },
+    "plot_2": {
+      "rel_x": 535,
+      "rel_y": 32
+    },
+    "plot_3": {
+      "rel_x": 598,
+      "rel_y": -11
+    },
+    "plot_4": {
+      "rel_x": 676,
+      "rel_y": 42
+    },
+    "plot_5": {
+      "rel_x": 750,
+      "rel_y": 95
+    },
+    "plot_6": {
+      "rel_x": 610,
+      "rel_y": 96
+    },
+    "plot_7": {
+      "rel_x": 698,
+      "rel_y": 158
+    },
+    "plot_8": {
+      "rel_x": 613,
+      "rel_y": 218
+    },
+    "plot_9": {
+      "rel_x": 520,
+      "rel_y": 155
+    },
+    "bank": {
+      "rel_x": 78,
+      "rel_y": 61
+    }
+  }
+}

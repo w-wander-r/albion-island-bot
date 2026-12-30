@@ -12,6 +12,15 @@ from albion_bot.vision.window_locator import WindowLocator, WindowOrigin
 
 _ORIGIN_CACHE_PATH = Path(__file__).resolve().parents[3] / ".window_origin_cache.json"
 
+# Game content size in screenshot (logical) pixels, at our standardized
+# 1280x720 windowed resolution with this machine's ~1.6x display scale
+# factor (1280/1.6, 720/1.6). Used to crop detection to just the game
+# window instead of searching the whole desktop -- important for anything
+# using loose color/shape matching (like the player marker) that could
+# otherwise false-positive on desktop content outside the game.
+WINDOW_CONTENT_WIDTH = 800
+WINDOW_CONTENT_HEIGHT = 450
+
 
 class GameWindow:
     def __init__(self):
@@ -36,6 +45,25 @@ class GameWindow:
         _ORIGIN_CACHE_PATH.write_text(json.dumps({
             "x": int(origin.x), "y": int(origin.y), "score": float(origin.score)
         }))
+
+    def require_fresh_origin(self):
+        """Forces a real anchor detection and raises if it fails --
+        no stale-cache fallback. Call this before any script that will
+        actually click into the game, so we never act on outdated
+        coordinates from a previous session/window position."""
+        screenshot = self._capture.capture()
+        origin = self._locator.locate(screenshot)
+        if origin is None:
+            raise RuntimeError(
+                "Could not get a FRESH window origin (anchor icon not visible). "
+                "Refusing to proceed with a possibly-stale cached origin, since "
+                "this could click the wrong location. Make sure Albion is open, "
+                "visible, and not covered by another window, then retry."
+            )
+        self._screenshot = screenshot
+        self._origin = origin
+        self._save_cached_origin(origin)
+        return screenshot
 
     def refresh(self, allow_stale_origin: bool = True):
         """Capture a fresh screenshot and relocate the window. Returns the
@@ -89,6 +117,18 @@ class GameWindow:
         (e.g. calibrated plot/bank/yard coordinates from islands.json)."""
         origin = self.origin
         self.click_absolute(origin.x + rel_x, origin.y + rel_y)
+
+    def get_window_crop(self):
+        """Returns (cropped_screenshot, origin) -- the screenshot cropped
+        to just the game window's content region, and the origin used for
+        the crop (so callers can translate cropped-image coordinates back
+        to absolute screenshot coordinates by adding origin.x/origin.y)."""
+        screenshot = self.screenshot
+        origin = self.origin
+        x1, y1 = origin.x, origin.y
+        x2 = min(x1 + WINDOW_CONTENT_WIDTH, screenshot.shape[1])
+        y2 = min(y1 + WINDOW_CONTENT_HEIGHT, screenshot.shape[0])
+        return screenshot[y1:y2, x1:x2], origin
 
     def press_key(self, name: str):
         self._input.press_key(name)

@@ -17,18 +17,20 @@ from albion_bot.vision.player_marker import PlayerMarkerDetector
 def main():
     window = GameWindow()
     screenshot = window.refresh()
+    origin = window.origin
 
     detector = PlayerMarkerDetector()
-    pos = detector.find(screenshot)
+    result = detector.find(screenshot, origin)
 
-    if pos is None:
+    if result is None:
         print("Player marker NOT found")
         return
 
-    print(f"Player marker at: {pos}")
+    x, y, score = result
+    print(f"Player marker at (absolute): ({x}, {y}), score={score:.4f} (lower=better)")
 
     out = screenshot.copy()
-    cv2.circle(out, pos, 8, (0, 0, 255), 2)
+    cv2.circle(out, (x, y), 8, (0, 0, 255), 2)
     cv2.imwrite("player_marker_result.png", out)
     print("Saved player_marker_result.png")
 
